@@ -15,6 +15,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
   <style>
+@font-face {
+  font-family: "Dancing Script";
+  src: url("celebration-art/dancing-script.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
 :root {
   --maroon-950: #371018;
   --maroon-900: #4d1521;
@@ -401,11 +408,11 @@ svg {
 .person h2 {
   margin: 0;
   color: var(--white);
-  font-family: var(--serif);
+  font-family: "Dancing Script", "Snell Roundhand", cursive;
   font-size: clamp(3.25rem, 8vw, 6.8rem);
   font-weight: 500;
-  line-height: 0.88;
-  letter-spacing: -0.035em;
+  line-height: 1.12;
+  letter-spacing: normal;
   text-wrap: balance;
   text-shadow: 0 10px 40px rgba(0, 0, 0, 0.22);
 }
@@ -415,8 +422,7 @@ svg {
   margin: 14px auto 0;
   color: rgba(255, 253, 248, 0.67);
   font-size: clamp(0.72rem, 1.8vw, 0.92rem);
-  letter-spacing: 0.055em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .person p strong {
@@ -462,7 +468,6 @@ svg {
 
 .hero-date {
   display: grid;
-  grid-template-columns: auto auto auto auto auto;
   width: fit-content;
   margin: 0 auto;
   align-items: center;
@@ -477,12 +482,10 @@ svg {
   letter-spacing: 0.06em;
 }
 
-.hero-date i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.55;
+.hero-date sup {
+  font-size: 0.6em;
+  letter-spacing: normal;
+  text-transform: lowercase;
 }
 
 .hero-date small {
@@ -1618,17 +1621,6 @@ footer span {
   background: var(--card-soft);
 }
 
-.celebration-visual::before {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(115deg, rgba(255, 255, 255, 0.28), transparent 34%),
-    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.34), transparent 22%);
-}
-
 .scene-label {
   position: absolute;
   z-index: 4;
@@ -1652,15 +1644,15 @@ footer span {
   -webkit-backdrop-filter: blur(6px);
 }
 
+.celebration-visual picture,
 .event-scene {
-  position: relative;
-  z-index: 1;
+  display: block;
   width: 100%;
   height: 100%;
 }
 
-.event-scene .scene-character {
-  filter: drop-shadow(0 7px 8px rgba(75, 42, 39, 0.08));
+.event-scene {
+  object-fit: cover;
 }
 
 .celebration-copy {
@@ -1871,255 +1863,6 @@ footer span {
   outline-offset: 3px;
 }
 
-/* Scene motion: lightweight SVG loops that remain crisp at every screen size. */
-.lagaan-groom,
-.lagaan-bride {
-  transform-box: view-box;
-  transform-origin: center bottom;
-  animation: scene-breathe 3.8s ease-in-out infinite;
-}
-
-.lagaan-bride {
-  animation-delay: -1.7s;
-}
-
-.lagaan-offering-arm {
-  transform-box: view-box;
-  transform-origin: 303px 153px;
-  animation: lagaan-offer 3.4s ease-in-out infinite;
-}
-
-.lagaan-receiving-arm {
-  transform-box: view-box;
-  transform-origin: 178px 151px;
-  animation: lagaan-receive 3.4s ease-in-out infinite;
-}
-
-.lagaan-tray {
-  transform-box: view-box;
-  transform-origin: 240px 197px;
-  animation: tray-glow 2.2s ease-in-out infinite;
-}
-
-.ritual-flame {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  animation: flame-flicker 720ms ease-in-out infinite alternate;
-}
-
-.scene-spark {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sparkle-pop 2.2s ease-in-out infinite;
-}
-
-.scene-spark-two,
-.scene-spark-four {
-  animation-delay: -1.1s;
-}
-
-.scene-spark-three {
-  animation-delay: -.55s;
-}
-
-.haldi-groom,
-.haldi-bride {
-  transform-box: view-box;
-  transform-origin: center bottom;
-  animation: happy-bob 2.7s ease-in-out infinite;
-}
-
-.haldi-bride {
-  animation-delay: -1.35s;
-}
-
-.haldi-applying-arm {
-  transform-box: view-box;
-  transform-origin: 283px 156px;
-  animation: haldi-dab 2.7s cubic-bezier(.55,.05,.45,.95) infinite;
-}
-
-.haldi-mark {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: haldi-mark-pop 2.7s ease-in-out infinite;
-}
-
-.haldi-dot {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: haldi-dot-dance 2.5s ease-in-out infinite;
-}
-
-.haldi-dot-two { animation-delay: -.6s; }
-.haldi-dot-three { animation-delay: -1.2s; }
-.haldi-dot-four { animation-delay: -1.8s; }
-
-.haldi-bowl {
-  transform-box: view-box;
-  transform-origin: 252px 228px;
-  animation: bowl-bounce 2.7s ease-in-out infinite;
-}
-
-.mehndi-bride {
-  transform-box: view-box;
-  transform-origin: center bottom;
-  animation: scene-breathe 3.2s ease-in-out infinite;
-}
-
-.mehndi-hands {
-  transform-box: view-box;
-  transform-origin: 307px 155px;
-  animation: show-mehndi 3.2s ease-in-out infinite;
-}
-
-.mehndi-pattern path {
-  stroke-dasharray: 55;
-  animation: draw-mehndi 3.2s ease-in-out infinite;
-}
-
-.mehndi-clap {
-  transform-box: view-box;
-  transform-origin: 126px 176px;
-  animation: clap-hands 1.1s ease-in-out infinite;
-}
-
-.mehndi-flower {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: flower-turn 7s linear infinite;
-}
-
-.mehndi-flower-two {
-  animation-direction: reverse;
-}
-
-.wedding-garland {
-  transform-box: fill-box;
-  transform-origin: center top;
-  animation: garland-sway 2.6s ease-in-out infinite;
-}
-
-.wedding-garland-bride {
-  animation-delay: -1.3s;
-}
-
-.wedding-fire {
-  transform-box: view-box;
-  transform-origin: 241px 243px;
-  animation: fire-breathe 1.4s ease-in-out infinite;
-}
-
-.fire-flame {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  animation: flame-flicker 560ms ease-in-out infinite alternate;
-}
-
-.fire-flame-two {
-  animation-delay: -280ms;
-}
-
-.wedding-petal {
-  animation: wedding-petal-fall 3.6s linear infinite;
-}
-
-.wedding-petal-two { animation-delay: -.9s; }
-.wedding-petal-three { animation-delay: -1.8s; }
-.wedding-petal-four { animation-delay: -2.7s; }
-
-@keyframes scene-breathe {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-3px) rotate(.35deg); }
-}
-
-@keyframes happy-bob {
-  0%, 100% { transform: translateY(0); }
-  45% { transform: translateY(-4px); }
-  55% { transform: translateY(-3px); }
-}
-
-@keyframes lagaan-offer {
-  0%, 18%, 100% { transform: rotate(9deg) translateX(1px); }
-  48%, 67% { transform: rotate(-8deg) translateX(-3px); }
-}
-
-@keyframes lagaan-receive {
-  0%, 18%, 100% { transform: rotate(-7deg); }
-  48%, 67% { transform: rotate(6deg) translateX(2px); }
-}
-
-@keyframes tray-glow {
-  0%, 100% { filter: drop-shadow(0 0 0 rgba(214,169,79,0)); transform: translateY(0); }
-  50% { filter: drop-shadow(0 0 9px rgba(214,169,79,.68)); transform: translateY(-2px); }
-}
-
-@keyframes sparkle-pop {
-  0%, 100% { opacity: .25; transform: scale(.65) rotate(0deg); }
-  50% { opacity: 1; transform: scale(1.1) rotate(16deg); }
-}
-
-@keyframes flame-flicker {
-  from { transform: scaleX(.88) scaleY(1.03) rotate(-2deg); }
-  to { transform: scaleX(1.08) scaleY(.92) rotate(3deg); }
-}
-
-@keyframes haldi-dab {
-  0%, 20%, 100% { transform: rotate(11deg) translate(3px, 1px); }
-  42%, 64% { transform: rotate(-10deg) translate(-8px, -2px); }
-}
-
-@keyframes haldi-mark-pop {
-  0%, 30%, 100% { opacity: .4; transform: scale(.55); }
-  48%, 72% { opacity: 1; transform: scale(1); }
-}
-
-@keyframes haldi-dot-dance {
-  0%, 100% { opacity: .38; transform: translateY(0) scale(.8); }
-  50% { opacity: .95; transform: translateY(-8px) scale(1.1); }
-}
-
-@keyframes bowl-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2px); }
-}
-
-@keyframes show-mehndi {
-  0%, 16%, 100% { transform: translateY(8px) rotate(0deg); }
-  38%, 72% { transform: translateY(-5px) rotate(-1deg); }
-}
-
-@keyframes draw-mehndi {
-  0%, 18% { stroke-dashoffset: 55; opacity: .25; }
-  52%, 82% { stroke-dashoffset: 0; opacity: 1; }
-  100% { stroke-dashoffset: -55; opacity: .25; }
-}
-
-@keyframes clap-hands {
-  0%, 100% { transform: scaleX(1) rotate(0deg); }
-  50% { transform: scaleX(.87) rotate(1deg); }
-}
-
-@keyframes flower-turn {
-  to { rotate: 360deg; }
-}
-
-@keyframes garland-sway {
-  0%, 100% { transform: rotate(-2.2deg) translateY(0); }
-  50% { transform: rotate(2.2deg) translateY(1px); }
-}
-
-@keyframes fire-breathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.04); }
-}
-
-@keyframes wedding-petal-fall {
-  0% { opacity: 0; transform: translate(0, -16px) rotate(0deg); }
-  12% { opacity: .9; }
-  100% { opacity: 0; transform: translate(-12px, 190px) rotate(310deg); }
-}
-
 @media (max-width: 980px) {
   .celebration-grid {
     grid-template-columns: 1fr;
@@ -2318,7 +2061,7 @@ footer span {
           </p>
 
           <div class="hero-date reveal-item">
-            <span>04</span><i></i><span>05</span><i></i><span>06</span>
+            <span>04 to 06<sup>th</sup></span>
             <small>December 2026 · Delhi</small>
           </div>
 
@@ -2344,82 +2087,15 @@ footer span {
           <article class="celebration-card celebration-card-lagaan reveal" data-event="lagaan">
             <div class="celebration-visual">
               <span class="scene-label">Blessings &amp; shagun</span>
-              <svg class="event-scene event-scene-lagaan" viewBox="0 0 480 285" role="img" aria-labelledby="lagaan-scene-title">
-                <title id="lagaan-scene-title">Animated cartoon of the couple sharing a ceremonial Lagaan tray</title>
-                <defs>
-                  <linearGradient id="lagaan-sky" x1="0" x2="1" y1="0" y2="1">
-                    <stop offset="0" stop-color="#fff3df"/>
-                    <stop offset="1" stop-color="#f1d4bf"/>
-                  </linearGradient>
-                  <linearGradient id="lagaan-gold" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0" stop-color="#f3cf76"/>
-                    <stop offset="1" stop-color="#c98d28"/>
-                  </linearGradient>
-                </defs>
-                <rect width="480" height="285" rx="30" fill="url(#lagaan-sky)"/>
-                <circle cx="240" cy="76" r="58" fill="#fff8eb" opacity=".72"/>
-                <path d="M50 242C112 219 168 223 222 237s111 12 208-6v54H50Z" fill="#e8bea8" opacity=".52"/>
-                <path d="M72 213V86c0-27 22-49 49-49h238c27 0 49 22 49 49v127" fill="none" stroke="#b6793b" stroke-width="5" opacity=".48"/>
-                <path d="M91 213V94c0-20 16-36 36-36h226c20 0 36 16 36 36v119" fill="none" stroke="#d9a552" stroke-width="2.5" stroke-dasharray="8 9" opacity=".72"/>
-                <g class="scene-spark scene-spark-one" fill="#c8862c">
-                  <path d="m220 52 4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/>
-                </g>
-                <g class="scene-spark scene-spark-two" fill="#7f2b39">
-                  <path d="m269 64 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
-                </g>
-
-                <g class="scene-character lagaan-groom">
-                  <ellipse cx="141" cy="247" rx="57" ry="10" fill="#7e4a45" opacity=".16"/>
-                  <path d="M103 134q38-26 76 0l10 100q-48 19-96 0Z" fill="#fff3d7" stroke="#59343a" stroke-width="3"/>
-                  <path d="M126 125l15 22 16-22" fill="none" stroke="#d19a39" stroke-width="5" stroke-linecap="round"/>
-                  <path d="M141 146v77" stroke="#d19a39" stroke-width="2.5" stroke-dasharray="4 7"/>
-                  <circle cx="141" cy="91" r="31" fill="#d79a72" stroke="#59343a" stroke-width="3"/>
-                  <path d="M111 88q5-38 33-37 31 1 31 38-15-18-34-17-17 0-30 16Z" fill="#402b30"/>
-                  <path d="M124 94h4m25 0h4" stroke="#4b2b2f" stroke-width="3.5" stroke-linecap="round"/>
-                  <path d="M133 105q8 8 16 0" fill="none" stroke="#873d3c" stroke-width="2.7" stroke-linecap="round"/>
-                  <circle cx="141" cy="80" r="3.5" fill="#8b2338"/>
-                  <path d="M105 155q-20 17-19 49" fill="none" stroke="#d79a72" stroke-width="13" stroke-linecap="round"/>
-                  <circle cx="87" cy="205" r="8" fill="#d79a72" stroke="#59343a" stroke-width="2.4"/>
-                  <g class="lagaan-receiving-arm">
-                    <path d="M178 151q23 13 45 34" fill="none" stroke="#d79a72" stroke-width="13" stroke-linecap="round"/>
-                    <circle cx="226" cy="188" r="8" fill="#d79a72" stroke="#59343a" stroke-width="2.4"/>
-                  </g>
-                </g>
-
-                <g class="scene-character lagaan-bride">
-                  <ellipse cx="339" cy="247" rx="61" ry="10" fill="#7e4a45" opacity=".16"/>
-                  <path d="M294 139q45-28 90 0l22 97q-66 22-132 0Z" fill="#8d2f43" stroke="#59343a" stroke-width="3"/>
-                  <path d="M304 150q34 18 70 0M294 207q45 13 101 0" fill="none" stroke="#e5bd68" stroke-width="4" stroke-linecap="round"/>
-                  <circle cx="339" cy="91" r="31" fill="#d99c75" stroke="#59343a" stroke-width="3"/>
-                  <path d="M310 88q2-34 29-38 28 4 31 38-12-17-31-17-18 0-29 17Z" fill="#39252a"/>
-                  <path d="M306 102q-1-46 33-56 35 10 34 56" fill="none" stroke="#8d2f43" stroke-width="14" opacity=".92"/>
-                  <path d="M322 94h4m25 0h4" stroke="#4b2b2f" stroke-width="3.5" stroke-linecap="round"/>
-                  <path d="M331 105q8 8 16 0" fill="none" stroke="#873d3c" stroke-width="2.7" stroke-linecap="round"/>
-                  <circle cx="339" cy="79" r="3.5" fill="#8b2338"/>
-                  <path d="M373 154q23 24 20 54" fill="none" stroke="#d99c75" stroke-width="13" stroke-linecap="round"/>
-                  <circle cx="392" cy="210" r="8" fill="#d99c75" stroke="#59343a" stroke-width="2.4"/>
-                  <g class="lagaan-offering-arm">
-                    <path d="M303 153q-24 15-45 34" fill="none" stroke="#d99c75" stroke-width="13" stroke-linecap="round"/>
-                    <circle cx="255" cy="190" r="8" fill="#d99c75" stroke="#59343a" stroke-width="2.4"/>
-                    <path d="m255 189 11-6" stroke="#d7a037" stroke-width="4" stroke-linecap="round"/>
-                  </g>
-                </g>
-
-                <g class="lagaan-tray">
-                  <ellipse cx="240" cy="204" rx="47" ry="13" fill="#b9762d" opacity=".22"/>
-                  <ellipse cx="240" cy="197" rx="45" ry="13" fill="url(#lagaan-gold)" stroke="#7c4e27" stroke-width="2.5"/>
-                  <ellipse cx="240" cy="193" rx="32" ry="7" fill="#ffe9a5"/>
-                  <circle cx="224" cy="190" r="5" fill="#8d2f43"/>
-                  <circle cx="240" cy="188" r="5" fill="#e17d3d"/>
-                  <circle cx="256" cy="190" r="5" fill="#4d6745"/>
-                  <path class="ritual-flame" d="M240 180q-7-9 0-18 8 9 0 18Z" fill="#f39a2f"/>
-                </g>
-              </svg>
+              <picture>
+                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="celebration-art/lagan.webp" data-motion-src="celebration-art/lagan-motion.webp">
+                <img class="event-scene" src="celebration-art/lagan.webp" width="840" height="420" alt="Clay figures holding a shagun tray with a lit diya for Lagan" loading="lazy" decoding="async">
+              </picture>
             </div>
 
             <div class="celebration-copy">
               <p class="event-label">The auspicious beginning</p>
-              <h3>Lagaan</h3>
+              <h3>Lagan</h3>
               <p>A heartfelt gathering of blessings, shagun and cherished family traditions.</p>
             </div>
 
@@ -2435,7 +2111,7 @@ footer span {
                   <span><small>Event location</small><strong>New Delhi</strong></span>
                   <i aria-hidden="true">↗</i>
                 </a>
-                <button class="calendar-icon-button calendar-button" type="button" data-calendar="lagaan" aria-label="Add Lagaan to calendar" title="Add to calendar">
+                <button class="calendar-icon-button calendar-button" type="button" data-calendar="lagaan" aria-label="Add Lagan to calendar" title="Add to calendar">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>
                 </button>
               </div>
@@ -2445,65 +2121,10 @@ footer span {
           <article class="celebration-card celebration-card-haldi reveal" data-event="haldi-mehndi">
             <div class="celebration-visual">
               <span class="scene-label">Golden glow</span>
-              <svg class="event-scene event-scene-haldi" viewBox="0 0 480 285" role="img" aria-labelledby="haldi-scene-title">
-                <title id="haldi-scene-title">Animated cartoon of Archana applying haldi to Aashish</title>
-                <defs>
-                  <linearGradient id="haldi-sky" x1="0" x2="1" y1="0" y2="1">
-                    <stop offset="0" stop-color="#fff8c9"/>
-                    <stop offset="1" stop-color="#f7cd68"/>
-                  </linearGradient>
-                  <radialGradient id="haldi-sun">
-                    <stop offset="0" stop-color="#fffbe7" stop-opacity=".95"/>
-                    <stop offset="1" stop-color="#fffbe7" stop-opacity="0"/>
-                  </radialGradient>
-                </defs>
-                <rect width="480" height="285" rx="30" fill="url(#haldi-sky)"/>
-                <circle cx="239" cy="115" r="112" fill="url(#haldi-sun)"/>
-                <path d="M0 229q71-28 143 2t151 0q93-34 186 2v52H0Z" fill="#efb743" opacity=".55"/>
-                <g fill="#fff8d8" opacity=".86">
-                  <circle class="haldi-dot haldi-dot-one" cx="79" cy="80" r="9"/>
-                  <circle class="haldi-dot haldi-dot-two" cx="401" cy="72" r="7"/>
-                  <circle class="haldi-dot haldi-dot-three" cx="421" cy="155" r="11"/>
-                  <circle class="haldi-dot haldi-dot-four" cx="58" cy="167" r="6"/>
-                </g>
-                <g class="scene-character haldi-groom">
-                  <ellipse cx="174" cy="249" rx="67" ry="10" fill="#8d6927" opacity=".17"/>
-                  <path d="M126 136q48-28 96 0l13 101q-61 20-122 0Z" fill="#fff0a7" stroke="#58353a" stroke-width="3"/>
-                  <path d="M155 127l19 24 20-24M174 150v78" fill="none" stroke="#d28e1e" stroke-width="4" stroke-linecap="round"/>
-                  <circle cx="174" cy="92" r="33" fill="#d99b73" stroke="#58353a" stroke-width="3"/>
-                  <path d="M142 88q6-40 34-39 32 2 32 41-16-19-35-18-18 0-31 16Z" fill="#3b292d"/>
-                  <path d="M155 95h4m27 0h4" stroke="#4b2b2f" stroke-width="3.7" stroke-linecap="round"/>
-                  <path d="M165 107q9 8 18 0" fill="none" stroke="#873d3c" stroke-width="2.7" stroke-linecap="round"/>
-                  <circle class="haldi-mark" cx="145" cy="102" r="8" fill="#e5a20f"/>
-                  <path d="M126 158q-26 18-24 54" fill="none" stroke="#d99b73" stroke-width="14" stroke-linecap="round"/>
-                  <circle cx="104" cy="214" r="8" fill="#d99b73" stroke="#58353a" stroke-width="2.5"/>
-                  <path d="M220 158q27 19 25 54" fill="none" stroke="#d99b73" stroke-width="14" stroke-linecap="round"/>
-                  <circle cx="244" cy="214" r="8" fill="#d99b73" stroke="#58353a" stroke-width="2.5"/>
-                </g>
-                <g class="scene-character haldi-bride">
-                  <ellipse cx="330" cy="249" rx="68" ry="10" fill="#8d6927" opacity=".17"/>
-                  <path d="M280 139q50-30 100 0l23 98q-73 22-146 0Z" fill="#f2a83b" stroke="#58353a" stroke-width="3"/>
-                  <path d="M287 158q42 16 87 0M270 209q61 14 123 0" fill="none" stroke="#fff2ab" stroke-width="4" stroke-linecap="round"/>
-                  <circle cx="330" cy="92" r="32" fill="#daa079" stroke="#58353a" stroke-width="3"/>
-                  <path d="M300 89q3-36 30-40 30 4 32 40-12-18-32-18-18 0-30 18Z" fill="#3b292d"/>
-                  <path d="M296 102q1-48 34-57 35 10 35 57" fill="none" stroke="#d56d33" stroke-width="14"/>
-                  <path d="M313 95h4m26 0h4" stroke="#4b2b2f" stroke-width="3.7" stroke-linecap="round"/>
-                  <path d="M321 107q9 8 18 0" fill="none" stroke="#873d3c" stroke-width="2.7" stroke-linecap="round"/>
-                  <circle cx="330" cy="80" r="3.5" fill="#8b2338"/>
-                  <path d="M378 157q22 21 20 55" fill="none" stroke="#daa079" stroke-width="14" stroke-linecap="round"/>
-                  <circle cx="397" cy="214" r="8" fill="#daa079" stroke="#58353a" stroke-width="2.5"/>
-                  <g class="haldi-applying-arm">
-                    <path d="M283 156q-35-2-72-44" fill="none" stroke="#daa079" stroke-width="14" stroke-linecap="round"/>
-                    <circle cx="207" cy="108" r="8" fill="#daa079" stroke="#58353a" stroke-width="2.5"/>
-                    <circle cx="203" cy="104" r="5" fill="#e5a20f"/>
-                  </g>
-                </g>
-                <g class="haldi-bowl">
-                  <ellipse cx="252" cy="226" rx="39" ry="10" fill="#9b6822" opacity=".2"/>
-                  <path d="M220 214q32 21 64 0l-8 25q-24 12-48 0Z" fill="#a65a2f" stroke="#5d3737" stroke-width="2.5"/>
-                  <ellipse cx="252" cy="213" rx="32" ry="10" fill="#eeb226" stroke="#5d3737" stroke-width="2.5"/>
-                </g>
-              </svg>
+              <picture>
+                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="celebration-art/haldi.webp" data-motion-src="celebration-art/haldi-motion.webp">
+                <img class="event-scene" src="celebration-art/haldi.webp" width="840" height="420" alt="A clay bride dabbing turmeric onto the groom’s cheek" loading="lazy" decoding="async">
+              </picture>
             </div>
 
             <div class="celebration-copy">
@@ -2534,71 +2155,10 @@ footer span {
           <article class="celebration-card celebration-card-mehndi reveal" data-event="haldi-mehndi">
             <div class="celebration-visual">
               <span class="scene-label">Henna &amp; happiness</span>
-              <svg class="event-scene event-scene-mehndi" viewBox="0 0 480 285" role="img" aria-labelledby="mehndi-scene-title">
-                <title id="mehndi-scene-title">Animated cartoon of Archana showing her mehndi while Aashish celebrates</title>
-                <defs>
-                  <linearGradient id="mehndi-sky" x1="0" x2="1" y1="0" y2="1">
-                    <stop offset="0" stop-color="#edf4d8"/>
-                    <stop offset="1" stop-color="#c9ddb3"/>
-                  </linearGradient>
-                  <linearGradient id="mehndi-dress" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0" stop-color="#df7e8d"/>
-                    <stop offset="1" stop-color="#ad405b"/>
-                  </linearGradient>
-                </defs>
-                <rect width="480" height="285" rx="30" fill="url(#mehndi-sky)"/>
-                <path d="M0 229q83-28 162 0t158 0q80-28 160 0v56H0Z" fill="#98b67c" opacity=".5"/>
-                <g fill="none" stroke="#537046" stroke-width="3" opacity=".35">
-                  <path d="M38 224q26-85 55-119M61 169q-26-2-38-25M70 145q25-8 38-31"/>
-                  <path d="M442 224q-26-85-55-119M419 169q26-2 38-25M410 145q-25-8-38-31"/>
-                </g>
-                <g class="mehndi-flower mehndi-flower-one" transform="translate(72 71)">
-                  <circle r="8" fill="#f5c769"/><circle cx="0" cy="-13" r="8" fill="#d56d83"/><circle cx="12" cy="-4" r="8" fill="#d56d83"/><circle cx="8" cy="10" r="8" fill="#d56d83"/><circle cx="-8" cy="10" r="8" fill="#d56d83"/><circle cx="-12" cy="-4" r="8" fill="#d56d83"/>
-                </g>
-                <g class="mehndi-flower mehndi-flower-two" transform="translate(412 80) scale(.8)">
-                  <circle r="8" fill="#f5c769"/><circle cx="0" cy="-13" r="8" fill="#8c3e56"/><circle cx="12" cy="-4" r="8" fill="#8c3e56"/><circle cx="8" cy="10" r="8" fill="#8c3e56"/><circle cx="-8" cy="10" r="8" fill="#8c3e56"/><circle cx="-12" cy="-4" r="8" fill="#8c3e56"/>
-                </g>
-
-                <g class="scene-character mehndi-groom">
-                  <ellipse cx="126" cy="249" rx="54" ry="9" fill="#37503a" opacity=".17"/>
-                  <path d="M91 151q35-24 70 0l12 84q-47 17-94 0Z" fill="#f6e6c7" stroke="#4b3438" stroke-width="3"/>
-                  <path d="M111 142l15 20 15-20" fill="none" stroke="#4d6745" stroke-width="4" stroke-linecap="round"/>
-                  <circle cx="126" cy="111" r="27" fill="#d89b74" stroke="#4b3438" stroke-width="3"/>
-                  <path d="M100 108q4-34 27-34 27 1 27 35-13-16-29-15-15 0-25 14Z" fill="#39272b"/>
-                  <path d="M112 113h4m20 0h4" stroke="#4b2b2f" stroke-width="3.3" stroke-linecap="round"/>
-                  <path d="M119 123q7 7 14 0" fill="none" stroke="#873d3c" stroke-width="2.4" stroke-linecap="round"/>
-                  <g class="mehndi-clap">
-                    <path d="M94 165q-16 9-12 34" fill="none" stroke="#d89b74" stroke-width="12" stroke-linecap="round"/>
-                    <path d="M158 165q16 9 12 34" fill="none" stroke="#d89b74" stroke-width="12" stroke-linecap="round"/>
-                    <circle cx="87" cy="201" r="7" fill="#d89b74" stroke="#4b3438" stroke-width="2.3"/>
-                    <circle cx="165" cy="201" r="7" fill="#d89b74" stroke="#4b3438" stroke-width="2.3"/>
-                  </g>
-                </g>
-
-                <g class="scene-character mehndi-bride">
-                  <ellipse cx="307" cy="250" rx="75" ry="10" fill="#37503a" opacity=".17"/>
-                  <path d="M250 143q57-31 114 0l25 96q-82 22-164 0Z" fill="url(#mehndi-dress)" stroke="#4b3438" stroke-width="3"/>
-                  <path d="M259 160q47 18 96 0M240 210q67 14 135 0" fill="none" stroke="#f5d686" stroke-width="4" stroke-linecap="round"/>
-                  <circle cx="307" cy="100" r="32" fill="#dba17b" stroke="#4b3438" stroke-width="3"/>
-                  <path d="M277 98q3-38 31-40 31 3 31 40-14-17-32-17-18 0-30 17Z" fill="#39272b"/>
-                  <path d="M274 111q1-49 33-58 36 10 36 58" fill="none" stroke="#4d6745" stroke-width="14"/>
-                  <path d="M290 103h4m26 0h4" stroke="#4b2b2f" stroke-width="3.6" stroke-linecap="round"/>
-                  <path d="M298 115q9 8 18 0" fill="none" stroke="#873d3c" stroke-width="2.7" stroke-linecap="round"/>
-                  <circle cx="307" cy="88" r="3.5" fill="#8b2338"/>
-                  <g class="mehndi-hands">
-                    <path d="M259 154q-25-32-24-69" fill="none" stroke="#dba17b" stroke-width="13" stroke-linecap="round"/>
-                    <path d="M355 154q25-32 24-69" fill="none" stroke="#dba17b" stroke-width="13" stroke-linecap="round"/>
-                    <rect x="223" y="59" width="25" height="38" rx="13" fill="#dba17b" stroke="#4b3438" stroke-width="2.5"/>
-                    <rect x="366" y="59" width="25" height="38" rx="13" fill="#dba17b" stroke="#4b3438" stroke-width="2.5"/>
-                    <g class="mehndi-pattern" fill="none" stroke="#315a36" stroke-width="2.2" stroke-linecap="round">
-                      <path d="M229 68q13 8 0 18M242 68q-13 8 0 18M235 62v31"/>
-                      <path d="M372 68q13 8 0 18M385 68q-13 8 0 18M378 62v31"/>
-                    </g>
-                  </g>
-                </g>
-                <g class="scene-spark scene-spark-three" fill="#d39d38"><path d="m271 44 4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/></g>
-                <g class="scene-spark scene-spark-four" fill="#8d3d59"><path d="m346 48 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></g>
-              </svg>
+              <picture>
+                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="celebration-art/mehndi.webp" data-motion-src="celebration-art/mehndi-motion.webp">
+                <img class="event-scene" src="celebration-art/mehndi.webp" width="840" height="420" alt="A clay bride showing her henna-covered palms beside the groom" loading="lazy" decoding="async">
+              </picture>
             </div>
 
             <div class="celebration-copy">
@@ -2629,77 +2189,10 @@ footer span {
           <article class="celebration-card celebration-card-marriage reveal" data-event="marriage">
             <div class="celebration-visual">
               <span class="scene-label">The sacred vows</span>
-              <svg class="event-scene event-scene-marriage" viewBox="0 0 480 285" role="img" aria-labelledby="marriage-scene-title">
-                <title id="marriage-scene-title">Animated cartoon of Aashish and Archana exchanging garlands beneath a wedding mandap</title>
-                <defs>
-                  <linearGradient id="marriage-sky" x1="0" x2="1" y1="0" y2="1">
-                    <stop offset="0" stop-color="#f9e6df"/>
-                    <stop offset="1" stop-color="#e8bdba"/>
-                  </linearGradient>
-                  <linearGradient id="marriage-canopy" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0" stop-color="#8a2940"/>
-                    <stop offset="1" stop-color="#551825"/>
-                  </linearGradient>
-                </defs>
-                <rect width="480" height="285" rx="30" fill="url(#marriage-sky)"/>
-                <circle cx="240" cy="86" r="73" fill="#fff2df" opacity=".72"/>
-                <path d="M0 234q65-19 129 0t128 0q112-36 223 0v51H0Z" fill="#c98483" opacity=".4"/>
-                <path d="M73 64h334l-31 42H104Z" fill="url(#marriage-canopy)" stroke="#55212b" stroke-width="3"/>
-                <path d="M96 63q17 29 35 0 17 29 35 0 17 29 35 0 17 29 35 0 17 29 35 0 17 29 35 0 17 29 35 0 17 29 35 0" fill="none" stroke="#e2b75e" stroke-width="5"/>
-                <path d="M102 91v143M378 91v143" stroke="#7c2839" stroke-width="13"/>
-                <path d="M102 92v142M378 92v142" stroke="#e4bb69" stroke-width="3" stroke-dasharray="9 8"/>
-                <g fill="#f3c55f">
-                  <circle cx="102" cy="117" r="7"/><circle cx="102" cy="151" r="7"/><circle cx="102" cy="185" r="7"/>
-                  <circle cx="378" cy="117" r="7"/><circle cx="378" cy="151" r="7"/><circle cx="378" cy="185" r="7"/>
-                </g>
-
-                <g class="scene-character marriage-groom">
-                  <ellipse cx="184" cy="249" rx="61" ry="9" fill="#58212c" opacity=".18"/>
-                  <path d="M143 147q41-27 82 0l12 91q-53 18-106 0Z" fill="#fff1d3" stroke="#4b2e35" stroke-width="3"/>
-                  <path d="M163 138l21 25 21-25M184 162v68" fill="none" stroke="#b77c2e" stroke-width="4" stroke-linecap="round"/>
-                  <circle cx="184" cy="105" r="30" fill="#d99b73" stroke="#4b2e35" stroke-width="3"/>
-                  <path d="M155 102q5-37 31-36 29 1 29 37-14-17-31-16-17 0-29 15Z" fill="#39262b"/>
-                  <path d="M166 108h4m24 0h4" stroke="#4b2b2f" stroke-width="3.5" stroke-linecap="round"/>
-                  <path d="M176 119q8 7 16 0" fill="none" stroke="#873d3c" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M146 166q-21 19-16 48" fill="none" stroke="#d99b73" stroke-width="13" stroke-linecap="round"/>
-                  <circle cx="132" cy="216" r="8" fill="#d99b73" stroke="#4b2e35" stroke-width="2.5"/>
-                  <path d="M223 163q22 14 37 36" fill="none" stroke="#d99b73" stroke-width="13" stroke-linecap="round"/>
-                  <circle cx="262" cy="202" r="8" fill="#d99b73" stroke="#4b2e35" stroke-width="2.5"/>
-                  <g class="wedding-garland wedding-garland-groom" fill="none" stroke="#d44b59" stroke-width="8" stroke-linecap="round" stroke-dasharray="3 10">
-                    <path d="M157 133q27 54 54 0"/>
-                  </g>
-                </g>
-
-                <g class="scene-character marriage-bride">
-                  <ellipse cx="301" cy="249" rx="66" ry="9" fill="#58212c" opacity=".18"/>
-                  <path d="M254 146q47-28 94 0l22 92q-69 20-138 0Z" fill="#9b3048" stroke="#4b2e35" stroke-width="3"/>
-                  <path d="M262 162q38 16 78 0M244 207q57 13 115 0" fill="none" stroke="#e5bc69" stroke-width="4" stroke-linecap="round"/>
-                  <circle cx="301" cy="104" r="30" fill="#dba079" stroke="#4b2e35" stroke-width="3"/>
-                  <path d="M273 102q2-36 28-39 29 4 30 39-12-17-30-17-17 0-28 17Z" fill="#39262b"/>
-                  <path d="M269 114q1-47 32-56 34 10 34 56" fill="none" stroke="#8e2941" stroke-width="14"/>
-                  <path d="M285 107h4m24 0h4" stroke="#4b2b2f" stroke-width="3.5" stroke-linecap="round"/>
-                  <path d="M293 118q8 7 16 0" fill="none" stroke="#873d3c" stroke-width="2.5" stroke-linecap="round"/>
-                  <circle cx="301" cy="93" r="3.5" fill="#8b2338"/>
-                  <path d="M346 162q22 20 19 52" fill="none" stroke="#dba079" stroke-width="13" stroke-linecap="round"/>
-                  <circle cx="364" cy="216" r="8" fill="#dba079" stroke="#4b2e35" stroke-width="2.5"/>
-                  <path d="M255 163q-21 14-36 36" fill="none" stroke="#dba079" stroke-width="13" stroke-linecap="round"/>
-                  <circle cx="217" cy="202" r="8" fill="#dba079" stroke="#4b2e35" stroke-width="2.5"/>
-                  <g class="wedding-garland wedding-garland-bride" fill="none" stroke="#e0a73c" stroke-width="8" stroke-linecap="round" stroke-dasharray="3 10">
-                    <path d="M274 132q27 55 54 0"/>
-                  </g>
-                </g>
-
-                <g class="wedding-fire">
-                  <ellipse cx="241" cy="241" rx="31" ry="8" fill="#61272c" opacity=".25"/>
-                  <path d="M219 237h44l-7 12h-30Z" fill="#a45d32" stroke="#532f31" stroke-width="2.5"/>
-                  <path class="fire-flame fire-flame-one" d="M241 235q-14-15 1-35 15 17-1 35Z" fill="#f18a2e"/>
-                  <path class="fire-flame fire-flame-two" d="M241 232q-7-9 1-21 8 10-1 21Z" fill="#ffd05a"/>
-                </g>
-                <g class="wedding-petal wedding-petal-one" fill="#d44b59"><path d="M153 43q13 5 4 18-13-4-4-18Z"/></g>
-                <g class="wedding-petal wedding-petal-two" fill="#e4b348"><path d="M229 32q13 5 4 18-13-4-4-18Z"/></g>
-                <g class="wedding-petal wedding-petal-three" fill="#d44b59"><path d="M331 43q13 5 4 18-13-4-4-18Z"/></g>
-                <g class="wedding-petal wedding-petal-four" fill="#e4b348"><path d="M284 20q13 5 4 18-13-4-4-18Z"/></g>
-              </svg>
+              <picture>
+                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="celebration-art/marriage.webp" data-motion-src="celebration-art/marriage-motion.webp">
+                <img class="event-scene" src="celebration-art/marriage.webp" width="840" height="420" alt="Clay bride and groom raising flower garlands beneath a mandap" loading="lazy" decoding="async">
+              </picture>
             </div>
 
             <div class="celebration-copy">
@@ -2796,8 +2289,8 @@ const WEDDING_DATE = new Date("2026-12-06T19:00:00+05:30");
 
 const events = {
   lagaan: {
-    title: "Lagaan — Aashish weds Archana",
-    description: "Join the families of Aashish Yadav and Archana Anand for the auspicious Lagaan ceremony.",
+    title: "Lagan — Aashish weds Archana",
+    description: "Join the families of Aashish Yadav and Archana Anand for the auspicious Lagan ceremony.",
     location: "New Delhi",
     start: "20261204T083000Z",
     end: "20261204T113000Z"
@@ -2984,6 +2477,22 @@ function setupRevealAnimations() {
   revealItems.forEach((item) => observer.observe(item));
 }
 
+function setupCelebrationMotion() {
+  if (!("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ intersectionRatio, target }) => {
+      if (intersectionRatio < 0.3) return;
+
+      const source = target.querySelector("[data-motion-src]");
+      source.srcset = source.dataset.motionSrc;
+      observer.unobserve(target);
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll(".celebration-visual").forEach((visual) => observer.observe(visual));
+}
+
 function createPetals() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion) return;
@@ -3024,6 +2533,7 @@ function init() {
   applyGuestGreeting();
   setWhatsAppLink();
   setupRevealAnimations();
+  setupCelebrationMotion();
   createPetals();
   bindActions();
   updateCountdown();
