@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#681f2c">
-  <meta name="description" content="Wedding invitation for Aashish Yadav and Archana Anand — 4–6 December 2026, Delhi.">
-  <meta property="og:title" content="Aashish weds Archana | Wedding Invitation">
+  <meta name="description" content="Wedding invitation for Archana Anand and Aashish Yadav — 4–6 December 2026, Delhi.">
+  <meta property="og:title" content="Archana weds Aashish | Wedding Invitation">
   <meta property="og:description" content="With the blessings of our families, join us for the wedding celebrations from 4–6 December 2026 in Delhi.">
   <meta property="og:type" content="website">
-  <title>Aashish weds Archana | Wedding Invitation</title>
+  <title>Archana weds Aashish | Wedding Invitation</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,13 @@
   font-family: "Dancing Script";
   src: url("celebration-art/dancing-script.woff2") format("woff2");
   font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kalam";
+  src: url("celebration-art/kalam-devanagari.woff2") format("woff2");
+  font-weight: 400;
   font-display: swap;
 }
 
@@ -343,13 +350,20 @@ svg {
   text-align: center;
 }
 
+.hero-ganesh {
+  display: block;
+  width: clamp(82px, 13vw, 118px);
+  height: auto;
+  margin: 0 auto 8px;
+}
+
 .hero-kicker {
   margin: 0 0 6px;
   color: var(--gold-300);
-  font-family: var(--serif);
-  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-family: "Kalam", "Kohinoor Devanagari", "Nirmala UI", cursive;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.25;
 }
 
 .guest-greeting {
@@ -404,12 +418,55 @@ svg {
   letter-spacing: 0.04em;
 }
 
+.couple-block {
+  container-type: inline-size;
+}
+
+.person-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 1.6vw, 18px);
+  gap: clamp(7px, 2cqi, 18px);
+}
+
+.hero-portrait {
+  width: clamp(44px, 14vw, 132px);
+  width: clamp(44px, 18cqi, 132px);
+  height: auto;
+  flex: none;
+  filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.24));
+  transform-origin: center 90%;
+}
+
+.person-groom .hero-portrait {
+  order: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-portrait {
+    animation: portrait-nod 2.4s steps(4, end) 0.7s both;
+  }
+
+  .person-groom .hero-portrait {
+    animation-delay: 1s;
+  }
+}
+
+@keyframes portrait-nod {
+  0%, 100% { transform: none; }
+  28% { transform: translateY(-5%) rotate(5deg); }
+  55% { transform: translateY(-1%) rotate(-3deg); }
+  75% { transform: translateY(-2%) rotate(2deg); }
+}
+
 .person h1,
 .person h2 {
   margin: 0;
   color: var(--white);
   font-family: "Dancing Script", "Snell Roundhand", cursive;
-  font-size: clamp(3.25rem, 8vw, 6.8rem);
+  font-size: clamp(1.9rem, 8.4vw, 5.6rem);
+  font-size: clamp(1.9rem, 11.4cqi, 5.6rem);
   font-weight: 500;
   line-height: 1.12;
   letter-spacing: normal;
@@ -1259,11 +1316,6 @@ footer span {
   .corner-bl { transform: scaleY(-1); transform-origin: bottom left; }
   .corner-br { transform: scale(-1); transform-origin: bottom right; }
 
-  .person h1,
-  .person h2 {
-    font-size: clamp(3.15rem, 15vw, 5.2rem);
-  }
-
   .person p {
     font-size: 0.64rem;
     line-height: 1.5;
@@ -1374,17 +1426,8 @@ footer span {
 }
 
 @media (max-width: 430px) {
-  .hero-kicker {
-    font-size: 1.18rem;
-  }
-
   .invitation-line {
     font-size: 0.95rem;
-  }
-
-  .person h1,
-  .person h2 {
-    font-size: clamp(2.55rem, 13.2vw, 4rem);
   }
 
   .person p {
@@ -1436,11 +1479,6 @@ footer span {
 
   .hero-frame {
     padding-inline: 16px;
-  }
-
-  .person h1,
-  .person h2 {
-    font-size: clamp(2.3rem, 12.8vw, 3.45rem);
   }
 }
 
@@ -1644,14 +1682,10 @@ footer span {
   -webkit-backdrop-filter: blur(6px);
 }
 
-.celebration-visual picture,
 .event-scene {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.event-scene {
   object-fit: cover;
 }
 
@@ -2028,7 +2062,10 @@ footer span {
       <div class="hero-frame">
 
         <div class="hero-content">
-          <p class="hero-kicker reveal-item">शुभ विवाह</p>
+          <div class="reveal-item">
+            <img class="hero-ganesh" src="celebration-art/ganesh-ji.webp" width="280" height="280" alt="श्री गणेश जी" lang="hi">
+            <p class="hero-kicker" lang="hi">शुभ विवाह</p>
+          </div>
           <p class="guest-greeting" id="guestGreeting" hidden></p>
 
           <div class="ornament ornament-light reveal-item" aria-hidden="true">
@@ -2038,9 +2075,12 @@ footer span {
           <p class="invitation-line reveal-item">With the blessings of their families</p>
 
           <div class="couple-block reveal-item" id="couple-names">
-            <div class="person person-groom">
-              <h1>Aashish Yadav</h1>
-              <p>Son of <strong>Vinod Kumar</strong> &amp; <strong>Anita Yadav</strong></p>
+            <div class="person person-bride">
+              <div class="person-name">
+                <img class="hero-portrait" src="celebration-art/bride-portrait.webp" width="300" height="300" alt="">
+                <h1>Archana Anand</h1>
+              </div>
+              <p>Daughter of <strong>Raman Kumar Choudhary</strong> &amp; <strong>Radha Rani Jha</strong></p>
             </div>
 
             <div class="weds-lockup" aria-label="weds">
@@ -2049,9 +2089,12 @@ footer span {
               <span class="weds-line"></span>
             </div>
 
-            <div class="person person-bride">
-              <h2>Archana Anand</h2>
-              <p>Daughter of <strong>Raman Kumar Choudhary</strong> &amp; <strong>Radha Rani Jha</strong></p>
+            <div class="person person-groom">
+              <div class="person-name">
+                <img class="hero-portrait" src="celebration-art/groom-portrait.webp" width="300" height="300" alt="">
+                <h2>Aashish Yadav</h2>
+              </div>
+              <p>Son of <strong>Vinod Kumar</strong> &amp; <strong>Anita Yadav</strong></p>
             </div>
           </div>
 
@@ -2087,10 +2130,7 @@ footer span {
           <article class="celebration-card celebration-card-lagaan reveal" data-event="lagaan">
             <div class="celebration-visual">
               <span class="scene-label">Blessings &amp; shagun</span>
-              <picture>
-                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="celebration-art/lagan.webp" data-motion-src="celebration-art/lagan-motion.webp">
-                <img class="event-scene" src="celebration-art/lagan.webp" width="840" height="420" alt="Clay figures holding a shagun tray with a lit diya for Lagan" loading="lazy" decoding="async">
-              </picture>
+              <img class="event-scene" src="celebration-art/lagan.webp" width="840" height="420" alt="Clay figures holding a shagun tray with a lit diya for Lagan" loading="lazy" decoding="async">
             </div>
 
             <div class="celebration-copy">
@@ -2121,10 +2161,7 @@ footer span {
           <article class="celebration-card celebration-card-haldi reveal" data-event="haldi-mehndi">
             <div class="celebration-visual">
               <span class="scene-label">Golden glow</span>
-              <picture>
-                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="celebration-art/haldi.webp" data-motion-src="celebration-art/haldi-motion.webp">
-                <img class="event-scene" src="celebration-art/haldi.webp" width="840" height="420" alt="A clay bride dabbing turmeric onto the groom’s cheek" loading="lazy" decoding="async">
-              </picture>
+              <img class="event-scene" src="celebration-art/haldi.webp" width="840" height="420" alt="A clay bride dabbing turmeric onto the groom’s cheek" loading="lazy" decoding="async">
             </div>
 
             <div class="celebration-copy">
@@ -2155,10 +2192,7 @@ footer span {
           <article class="celebration-card celebration-card-mehndi reveal" data-event="haldi-mehndi">
             <div class="celebration-visual">
               <span class="scene-label">Henna &amp; happiness</span>
-              <picture>
-                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="celebration-art/mehndi.webp" data-motion-src="celebration-art/mehndi-motion.webp">
-                <img class="event-scene" src="celebration-art/mehndi.webp" width="840" height="420" alt="A clay bride showing her henna-covered palms beside the groom" loading="lazy" decoding="async">
-              </picture>
+              <img class="event-scene" src="celebration-art/mehndi.webp" width="840" height="420" alt="A clay bride showing her henna-covered palms beside the groom" loading="lazy" decoding="async">
             </div>
 
             <div class="celebration-copy">
@@ -2189,16 +2223,13 @@ footer span {
           <article class="celebration-card celebration-card-marriage reveal" data-event="marriage">
             <div class="celebration-visual">
               <span class="scene-label">The sacred vows</span>
-              <picture>
-                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="celebration-art/marriage.webp" data-motion-src="celebration-art/marriage-motion.webp">
-                <img class="event-scene" src="celebration-art/marriage.webp" width="840" height="420" alt="Clay bride and groom raising flower garlands beneath a mandap" loading="lazy" decoding="async">
-              </picture>
+              <img class="event-scene" src="celebration-art/marriage.webp" width="840" height="420" alt="Clay bride and groom raising flower garlands beneath a mandap" loading="lazy" decoding="async">
             </div>
 
             <div class="celebration-copy">
               <p class="event-label">The wedding ceremony</p>
               <h3>Marriage</h3>
-              <p>Sacred vows, joyful rituals and the beginning of Aashish and Archana’s forever.</p>
+              <p>Sacred vows, joyful rituals and the beginning of Archana and Aashish’s forever.</p>
             </div>
 
             <div class="celebration-footer">
@@ -2277,7 +2308,7 @@ footer span {
   </main>
 
   <footer>
-    <p>Aashish <span>♥</span> Archana · 04–06 December 2026</p>
+    <p>Archana <span>♥</span> Aashish · 04–06 December 2026</p>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2289,22 +2320,22 @@ const WEDDING_DATE = new Date("2026-12-06T19:00:00+05:30");
 
 const events = {
   lagaan: {
-    title: "Lagan — Aashish weds Archana",
-    description: "Join the families of Aashish Yadav and Archana Anand for the auspicious Lagan ceremony.",
+    title: "Lagan — Archana weds Aashish",
+    description: "Join the families of Archana Anand and Aashish Yadav for the auspicious Lagan ceremony.",
     location: "New Delhi",
     start: "20261204T083000Z",
     end: "20261204T113000Z"
   },
   "haldi-mehndi": {
-    title: "Haldi & Mehndi — Aashish weds Archana",
-    description: "An afternoon of Haldi, Mehndi, music and family celebrations for Aashish and Archana.",
+    title: "Haldi & Mehndi — Archana weds Aashish",
+    description: "An afternoon of Haldi, Mehndi, music and family celebrations for Archana and Aashish.",
     location: "Qutub Vihar, Phase 2, New Delhi",
     start: "20261205T073000Z",
     end: "20261205T113000Z"
   },
   marriage: {
-    title: "Marriage — Aashish weds Archana",
-    description: "Wedding ceremony of Aashish Yadav and Archana Anand.",
+    title: "Marriage — Archana weds Aashish",
+    description: "Wedding ceremony of Archana Anand and Aashish Yadav.",
     location: "Regal Manor, Gandotra Farm, Delhi",
     start: "20261206T133000Z",
     end: "20261206T183000Z"
@@ -2367,7 +2398,7 @@ function downloadCalendar(eventIds, fileName) {
   const icsContent = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Aashish and Archana Wedding//EN",
+    "PRODID:-//Archana and Aashish Wedding//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     ...eventBlocks,
@@ -2397,8 +2428,8 @@ function showToast(message) {
 function getShareData() {
   const url = window.location.href;
   return {
-    title: "Aashish weds Archana",
-    text: "You are warmly invited to the wedding celebrations of Aashish Yadav and Archana Anand, 4–6 December 2026 in Delhi.",
+    title: "Archana weds Aashish",
+    text: "You are warmly invited to the wedding celebrations of Archana Anand and Aashish Yadav, 4–6 December 2026 in Delhi.",
     url
   };
 }
@@ -2445,7 +2476,7 @@ function applyGuestGreeting() {
 
 function setWhatsAppLink() {
   const text = [
-    "You are warmly invited to the wedding celebrations of Aashish Yadav and Archana Anand!",
+    "You are warmly invited to the wedding celebrations of Archana Anand and Aashish Yadav!",
     "",
     "4–6 December 2026 · Delhi",
     "",
@@ -2475,22 +2506,6 @@ function setupRevealAnimations() {
   });
 
   revealItems.forEach((item) => observer.observe(item));
-}
-
-function setupCelebrationMotion() {
-  if (!("IntersectionObserver" in window)) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(({ intersectionRatio, target }) => {
-      if (intersectionRatio < 0.3) return;
-
-      const source = target.querySelector("[data-motion-src]");
-      source.srcset = source.dataset.motionSrc;
-      observer.unobserve(target);
-    });
-  }, { threshold: 0.3 });
-
-  document.querySelectorAll(".celebration-visual").forEach((visual) => observer.observe(visual));
 }
 
 function createPetals() {
@@ -2533,7 +2548,6 @@ function init() {
   applyGuestGreeting();
   setWhatsAppLink();
   setupRevealAnimations();
-  setupCelebrationMotion();
   createPetals();
   bindActions();
   updateCountdown();
